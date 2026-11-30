@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VoteBureau — Plateforme électorale</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <main class="main-container">
+      <!-- ÉCRAN D'ACCUEIL (IDENTIQUE À LA MAQUETTE) -->
+      <section id="homeView" class="home-view">
+        <div class="pill-badge">PLATEFORME ÉLECTORALE</div>
+        <h1 class="hero-title">Votre bureau,<br />votre vote.</h1>
+        <p class="hero-subtitle">Organisez vos élections simplement et en toute transparence.</p>
+
+        <div class="cards-grid">
+          <button type="button" class="action-card" data-open-view="createView">
+            <span class="card-title"><span class="icon">+</span> Créer un bureau</span>
+            <span class="card-desc">Créer et organiser votre espace électoral.</span>
+          </button>
+
+          <button type="button" class="action-card" data-open-view="loginView">
+            <span class="card-title"><span class="icon">↗</span> Connexion</span>
+            <span class="card-desc">Accéder à votre espace de gestion.</span>
+          </button>
+
+          <button type="button" class="action-card" data-open-view="voterAuthView">
+            <span class="card-title"><span class="icon">✓</span> Rejoindre un vote</span>
+            <span class="card-desc">Participer à une élection.</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- VUE 1 : CRÉER UN BUREAU -->
+      <section id="createView" class="panel-view hidden">
+        <button type="button" class="back-link" data-open-view="homeView">← Retour à l'accueil</button>
+        <div class="surface-card">
+          <div class="pill-badge">NOUVEAU SCRUTIN</div>
+          <h2 class="section-title">Créer un bureau électoral</h2>
+          <p class="section-subtitle">Configurez votre organisation et vos accès sécurisés.</p>
+
+          <form id="createBureauForm" class="form-grid">
+            <label>
+              Nom de l'organisation
+              <input type="text" id="orgNameInput" required placeholder="Ex : Association Étudiante" />
+            </label>
+            <label>
+              Code d'accès pour les votants
+              <input type="text" id="voterCodeInput" required placeholder="Ex : VOTE2026" />
+            </label>
+            <label>
+              Login du responsable
+              <input type="text" id="adminLoginInput" required placeholder="Ex : responsable" />
+            </label>
+            <label>
+              Mot de passe du responsable
+              <input type="password" id="adminPassInput" required placeholder="••••••••" />
+            </label>
+            <div class="full-span">
+              <button type="submit" class="btn btn-primary">Créer le bureau</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- VUE 2 : CONNEXION RESPONSABLE -->
+      <section id="loginView" class="panel-view hidden">
+        <button type="button" class="back-link" data-open-view="homeView">← Retour à l'accueil</button>
+        <div class="surface-card narrow-card">
+          <div class="pill-badge">ESPACE RESPONSABLE</div>
+          <h2 class="section-title">Connexion</h2>
+          <p class="section-subtitle">Accédez à votre tableau de bord de gestion.</p>
+
+          <form id="loginForm" class="form-stack">
+            <label>
+              Login
+              <input type="text" id="loginInput" required placeholder="Votre identifiant" />
+            </label>
+            <label>
+              Mot de passe
+              <input type="password" id="passwordInput" required placeholder="••••••••" />
+            </label>
+            <button type="submit" class="btn btn-primary">Se connecter</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- VUE 3 : TABLEAU DE BORD RESPONSABLE -->
+      <section id="dashboardView" class="panel-view hidden">
+        <div class="top-bar">
+          <button type="button" class="back-link" data-open-view="homeView">← Accueil</button>
+          <div class="top-meta">
+            <span id="statusBadge" class="status-pill draft">BROUILLON</span>
+            <span id="storageMeter" class="storage-pill">Stockage : 0 Ko / 5120 Ko</span>
+            <button type="button" id="btnLogout" class="btn btn-outline btn-sm">Déconnexion</button>
+          </div>
+        </div>
+
+        <div class="surface-card">
+          <div class="dash-header">
+            <div>
+              <h2 id="dashOrgTitle" class="section-title">Organisation</h2>
+              <p class="section-subtitle">
+                Code électeur : <strong id="dashVoterCode">-</strong> ·
+                Fin prévue : <strong id="dashEndsAt">-</strong>
+              </p>
+            </div>
+            <div class="btn-row">
+              <button type="button" id="btnOpenPoll" class="btn btn-primary">Ouvrir le scrutin</button>
+              <button type="button" id="btnClosePoll" class="btn btn-outline">Clôturer</button>
+              <button type="button" id="btnResetDemo" class="btn btn-danger-outline btn-sm">Réinitialiser</button>
+            </div>
+          </div>
+
+          <hr class="divider" />
+
+          <!-- POSTES -->
+          <h3 class="block-title">1. Postes électifs</h3>
+          <form id="addPostForm" class="form-grid-3">
+            <label class="span-2">
+              Nom du poste
+              <input type="text" id="postTitleInput" required placeholder="Ex : Président(e)" />
+            </label>
+            <label>
+              Durée du vote (minutes)
+              <input type="number" id="pollDurationInput" min="1" max="10080" value="60" />
+            </label>
+            <div class="full-span">
+              <button type="submit" class="btn btn-primary">Ajouter le poste</button>
+            </div>
+          </form>
+          <div id="postsList" class="items-list"></div>
+
+          <hr class="divider" />
+
+          <!-- CANDIDATURES -->
+          <h3 class="block-title">2. Candidatures</h3>
+          <form id="addCandidateForm" class="form-grid">
+            <label>
+              Poste
+              <select id="candidatePostSelect" required></select>
+            </label>
+            <label>
+              Photo de profil (compressée auto)
+              <input type="file" id="candidatePhotoInput" accept="image/*" />
+            </label>
+            <label>
+              Prénom
+              <input type="text" id="candidateFirstName" required placeholder="Prénom" />
+            </label>
+            <label>
+              Nom
+              <input type="text" id="candidateLastName" required placeholder="Nom" />
+            </label>
+            <div class="full-span">
+              <button type="submit" class="btn btn-primary">Déposer la candidature</button>
+            </div>
+          </form>
+          <div id="candidatesList" class="items-list"></div>
+
+          <hr class="divider" />
+
+          <!-- RÉSULTATS -->
+          <h3 class="block-title">3. Résultats du scrutin</h3>
+          <div id="resultsContainer" class="results-list"></div>
+        </div>
+      </section>
+
+      <!-- VUE 4 : AUTHENTIFICATION ÉLECTEUR -->
+      <section id="voterAuthView" class="panel-view hidden">
+        <button type="button" class="back-link" data-open-view="homeView">← Retour à l'accueil</button>
+        <div class="surface-card narrow-card">
+          <div class="pill-badge">ESPACE ÉLECTEUR</div>
+          <h2 class="section-title">Rejoindre un vote</h2>
+          <p class="section-subtitle">Saisissez le code du bureau et votre jeton personnel à usage unique.</p>
+
+          <form id="voterAuthForm" class="form-stack">
+            <label>
+              Code d'accès du bureau
+              <input type="text" id="voterAccessCodeInput" required placeholder="Ex : VOTE2026" />
+            </label>
+            <label>
+              Jeton électeur unique
+              <input type="text" id="voterTokenInput" required placeholder="Ex : ELECTEUR-01" />
+            </label>
+            <button type="submit" class="btn btn-primary">Accéder au vote</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- VUE 5 : ISOLOIR / BULLETIN DE VOTE -->
+      <section id="votingBoothView" class="panel-view hidden">
+        <div class="top-bar">
+          <button type="button" id="btnLeaveBooth" class="back-link">← Quitter l'isoloir</button>
+          <span class="pill-badge">VOTE ANONYME</span>
+        </div>
+
+        <div class="surface-card">
+          <h2 id="boothTitle" class="section-title">Bulletin de vote</h2>
+          <p class="section-subtitle">Choisissez un seul candidat par poste, puis validez votre bulletin.</p>
+          <form id="ballotForm"></form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      VoteBureau © 2026 – Plateforme de gestion électorale
+    </footer>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
